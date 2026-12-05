@@ -1,14 +1,45 @@
 $ui-date-primary: #2563eb;
 $ui-date-primary-hover: #1d4ed8;
 $ui-date-bg: #ffffff;
+$ui-date-bg-subtle: #f3f4f6;
+$ui-date-bg-muted: #f9fafb;
+$ui-date-bg-accent: #eff6ff;
 $ui-date-border: #d1d5db;
 $ui-date-border-focus: $ui-date-primary;
 $ui-date-text: #1f2937;
 $ui-date-text-muted: #6b7280;
+$ui-date-text-placeholder: #9ca3af;
+$ui-date-text-disabled: #d1d5db;
+$ui-date-danger: #ef4444;
+$ui-date-white: #ffffff;
+
 $ui-date-radius: 8px;
+$ui-date-radius-sm: 6px;
 $ui-date-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 4px 10px -5px rgba(0, 0, 0, 0.1);
+
 $ui-date-day-size: 36px;
+$ui-date-trigger-size: 34px;
+$ui-date-btn-sm: 28px;
+$ui-date-icon-size: 18px;
+$ui-date-trigger-right: 2px;
+
 $ui-date-transition: 150ms ease;
+$ui-date-scale-hidden: 0.98;
+$ui-date-offset-hidden: -4px;
+
+$ui-date-opacity-disabled: 0.6;
+$ui-date-opacity-muted: 0.4;
+$ui-date-opacity-faint: 0.35;
+$ui-date-opacity-hover-tint: 0.08;
+$ui-date-opacity-today-border: 0.3;
+$ui-date-opacity-focus-ring: 0.15;
+
+$ui-date-font-base: 15px;
+$ui-date-font-sm: 14px;
+$ui-date-font-xs: 13px;
+$ui-date-font-xxs: 11px;
+$ui-date-line-height: 1.4;
+$ui-date-letter-spacing-wide: 0.05em;
 
 .ui-date-wrapper {
   position: relative;
@@ -21,8 +52,8 @@ $ui-date-transition: 150ms ease;
     flex: 1 1 auto;
     width: 100%;
     padding: 10px 40px 10px 14px;
-    font-size: 15px;
-    line-height: 1.4;
+    font-size: $ui-date-font-base;
+    line-height: $ui-date-line-height;
     color: $ui-date-text;
     border: 1px solid $ui-date-border;
     border-radius: $ui-date-radius;
@@ -30,30 +61,30 @@ $ui-date-transition: 150ms ease;
     transition: border-color $ui-date-transition, box-shadow $ui-date-transition;
 
     &::placeholder {
-      color: #9ca3af;
+      color: $ui-date-text-placeholder;
     }
 
     &:disabled {
-      background: #f3f4f6;
+      background: $ui-date-bg-subtle;
       color: $ui-date-text-muted;
       cursor: not-allowed;
     }
 
     &[readonly]:not(:disabled) {
-      background: #f3f4f6;
+      background: $ui-date-bg-subtle;
       color: $ui-date-text-muted;
       cursor: default;
     }
 
     &.ui-date--picker-only:not(:disabled):not([readonly]) {
-      background: #f9fafb;
+      background: $ui-date-bg-muted;
       cursor: pointer;
       caret-color: transparent;
     }
   }
 
   &.is-disabled {
-    opacity: 0.6;
+    opacity: $ui-date-opacity-disabled;
     pointer-events: none;
 
     .ui-date-trigger {
@@ -65,7 +96,7 @@ $ui-date-transition: 150ms ease;
     .ui-date-trigger {
       cursor: default;
       pointer-events: none;
-      opacity: 0.4;
+      opacity: $ui-date-opacity-muted;
     }
   }
 
@@ -78,25 +109,25 @@ $ui-date-transition: 150ms ease;
 
 .ui-date-trigger {
   position: absolute;
-  right: 2px;
+  right: $ui-date-trigger-right;
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: $ui-date-trigger-size;
+  height: $ui-date-trigger-size;
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: 6px;
+  border-radius: $ui-date-radius-sm;
   color: $ui-date-text-muted;
   cursor: pointer;
   transition: color $ui-date-transition, background $ui-date-transition;
 
   &:hover:not(:disabled) {
     color: $ui-date-primary;
-    background: rgba($ui-date-primary, 0.08);
+    background: rgba($ui-date-primary, $ui-date-opacity-hover-tint);
   }
 
   &:focus-visible {
@@ -106,6 +137,8 @@ $ui-date-transition: 150ms ease;
 
   svg {
     pointer-events: none;
+    width: $ui-date-icon-size;
+    height: $ui-date-icon-size;
   }
 }
 
@@ -121,7 +154,7 @@ $ui-date-transition: 150ms ease;
   border-radius: $ui-date-radius;
   box-shadow: $ui-date-shadow;
   opacity: 0;
-  transform: translateY(-4px) scale(0.98);
+  transform: translateY($ui-date-offset-hidden) scale($ui-date-scale-hidden);
   pointer-events: none;
   transition: opacity $ui-date-transition, transform $ui-date-transition;
 
@@ -163,12 +196,12 @@ $ui-date-transition: 150ms ease;
 .ui-date-month,
 .ui-date-year {
   padding: 4px 8px;
-  font-size: 14px;
+  font-size: $ui-date-font-sm;
   font-weight: 600;
   color: $ui-date-text;
-  background: #f3f4f6;
+  background: $ui-date-bg-subtle;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: $ui-date-radius-sm;
   cursor: pointer;
   outline: none;
   transition: border-color $ui-date-transition;
@@ -182,25 +215,25 @@ $ui-date-transition: 150ms ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: $ui-date-btn-sm;
+  height: $ui-date-btn-sm;
   padding: 0;
   font-size: 18px;
   line-height: 1;
   color: $ui-date-text;
-  background: #f3f4f6;
+  background: $ui-date-bg-subtle;
   border: none;
-  border-radius: 6px;
+  border-radius: $ui-date-radius-sm;
   cursor: pointer;
   transition: background $ui-date-transition, color $ui-date-transition;
 
   &:hover:not(:disabled) {
     background: $ui-date-primary;
-    color: #fff;
+    color: $ui-date-white;
   }
 
   &:disabled {
-    opacity: 0.35;
+    opacity: $ui-date-opacity-faint;
     cursor: not-allowed;
   }
 
@@ -218,15 +251,15 @@ $ui-date-transition: 150ms ease;
   text-align: center;
 
   span {
-    font-size: 11px;
+    font-size: $ui-date-font-xxs;
     font-weight: 600;
     color: $ui-date-text-muted;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: $ui-date-letter-spacing-wide;
     padding: 4px 0;
 
     &.ui-date-weekend {
-      color: #ef4444;
+      color: $ui-date-danger;
     }
   }
 }
@@ -244,7 +277,7 @@ $ui-date-transition: 150ms ease;
   width: 100%;
   height: $ui-date-day-size;
   padding: 0;
-  font-size: 13px;
+  font-size: $ui-date-font-xs;
   font-weight: 500;
   color: $ui-date-text;
   background: transparent;
@@ -254,25 +287,25 @@ $ui-date-transition: 150ms ease;
   transition: background $ui-date-transition, color $ui-date-transition, border-color $ui-date-transition;
 
   &:hover:not(:disabled):not(.is-selected) {
-    background: #eff6ff;
+    background: $ui-date-bg-accent;
     color: $ui-date-primary;
   }
 
   &:focus-visible {
     outline: none;
     border-color: $ui-date-primary;
-    background: #eff6ff;
+    background: $ui-date-bg-accent;
   }
 
   &.is-today {
     font-weight: 700;
     color: $ui-date-primary;
-    border-color: rgba($ui-date-primary, 0.3);
+    border-color: rgba($ui-date-primary, $ui-date-opacity-today-border);
   }
 
   &.is-selected {
     background: $ui-date-primary;
-    color: #fff;
+    color: $ui-date-white;
     font-weight: 600;
 
     &:hover {
@@ -281,7 +314,7 @@ $ui-date-transition: 150ms ease;
   }
 
   &.is-disabled {
-    color: #d1d5db;
+    color: $ui-date-text-disabled;
     cursor: not-allowed;
     text-decoration: line-through;
   }
@@ -292,10 +325,10 @@ $ui-date-transition: 150ms ease;
 }
 
 input.ui-date.ui-date--invalid {
-  border-color: #ef4444;
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+  border-color: $ui-date-danger;
+  box-shadow: 0 0 0 3px rgba($ui-date-danger, $ui-date-opacity-focus-ring);
 
   &:focus {
-    border-color: #ef4444;
+    border-color: $ui-date-danger;
   }
 }

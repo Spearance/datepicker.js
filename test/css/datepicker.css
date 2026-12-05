@@ -89,6 +89,8 @@
 }
 .ui-date-trigger svg {
   pointer-events: none;
+  width: 18px;
+  height: 18px;
 }
 
 .ui-date-calendar {
@@ -180,7 +182,7 @@
 }
 .ui-date-nav:hover:not(:disabled) {
   background: #2563eb;
-  color: #fff;
+  color: #ffffff;
 }
 .ui-date-nav:disabled {
   opacity: 0.35;
@@ -248,7 +250,7 @@
 }
 .ui-date-day.is-selected {
   background: #2563eb;
-  color: #fff;
+  color: #ffffff;
   font-weight: 600;
 }
 .ui-date-day.is-selected:hover {
