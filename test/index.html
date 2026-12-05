@@ -170,6 +170,7 @@
         <p class="hint">
           Доступны даты от <b>-7</b> до <b>+30</b> дней от сегодня. Навигация
           за пределы диапазона блокируется, запрещённые дни зачёркнуты.
+          Если ввести вручную дату вне диапазона — на <kbd>blur</kbd> поле очистится.
         </p>
         <div class="row">
           <input type="text" class="ui-date" id="dp-range" placeholder="дд.мм.гггг">
@@ -247,8 +248,10 @@
       <section class="card">
         <h2>8. Колбэки onChange и onDateChange</h2>
         <p class="hint">
-          Значения, полученные из колбэков, появятся ниже после выбора даты
-          или после полного ручного ввода.
+          <code>onChange</code> срабатывает один раз при <b>фиксации</b>
+          значения: выбор из календаря, <kbd>Enter</kbd>, <kbd>blur</kbd> с
+          валидной датой, <code>setDate()</code>. <code>onDateChange</code> —
+          при любом валидном изменении, включая полный ручной ввод.
         </p>
         <div class="row">
           <input type="text" class="ui-date" id="dp-callbacks" placeholder="дд.мм.гггг">
@@ -274,6 +277,39 @@
           <button type="button" class="demo-btn" id="btn-clear">setDate(null)</button>
         </div>
         <div class="result" id="api-result"></div>
+      </section>
+
+      <section class="card">
+        <h2>10. Локализация</h2>
+        <p class="hint">
+          Опция <code>locale</code> переключает язык интерфейса, названия
+          месяцев, дни недели и первый день по умолчанию. Для <code>en-US</code> —
+          первый день воскресенье, для <code>ru-RU</code> — понедельник.
+          Неизвестная локаль откатывается к <code>ru</code>.
+        </p>
+        <div class="row">
+          <input type="text" class="ui-date" id="dp-locale-ru" placeholder="ru-RU (по умолчанию)">
+          <input type="text" class="ui-date" id="dp-locale-en" placeholder="en-US">
+          <input type="text" class="ui-date" id="dp-locale-en-mon" placeholder="en-GB (Mon first)">
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>11. Сброс формы (<code>form.reset()</code>)</h2>
+        <p class="hint">
+          У поля задано <code>value="15.05.2024"</code>. Выберите другую дату
+          через календарь, затем нажмите «Сбросить форму» — поле вернётся к
+          <code>defaultValue</code>, скрытый input синхронизируется. Если
+          <code>value</code> не задано, поле очистится.
+        </p>
+        <form id="reset-form" autocomplete="off">
+          <div class="row">
+            <input type="text" class="ui-date" id="dp-reset"
+                   name="date" value="15.05.2024" placeholder="дд.мм.гггг">
+            <button type="submit" class="demo-btn" id="btn-reset-submit">Сбросить форму</button>
+          </div>
+          <div class="result" id="reset-result"></div>
+        </form>
       </section>
 
     </div>
@@ -406,6 +442,36 @@
     document.getElementById('btn-clear').addEventListener('click', () => {
       apiPicker.setDate(null);
       apiResult.textContent = 'setDate(null) → поле очищено';
+    });
+
+    new DatePicker(document.getElementById('dp-locale-ru'));
+
+    new DatePicker(document.getElementById('dp-locale-en'), {
+      locale: 'en-US',
+    });
+
+    new DatePicker(document.getElementById('dp-locale-en-mon'), {
+      locale: 'en-GB',
+      firstDayOfWeek: 1,
+    });
+
+    const resetForm = document.getElementById('reset-form');
+    const resetInput = document.getElementById('dp-reset');
+    const resetResult = document.getElementById('reset-result');
+
+    new DatePicker(resetInput, {
+      onChange(iso) {
+        resetResult.textContent = `onChange → ${iso || '(пусто)'}`;
+      },
+    });
+
+    document.getElementById('btn-reset-submit').addEventListener('click', (e) => {
+      e.preventDefault();
+      resetForm.reset();
+      queueMicrotask(() => {
+        resetResult.textContent =
+          `reset → input: "${resetInput.value}", hidden: "${resetInput.form.elements['date']?.value ?? ''}"`;
+      });
     });
   </script>
 </body>
