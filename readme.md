@@ -1,6 +1,8 @@
 # DatePicker
 
-Лёгкий vanilla-JS календарь без зависимостей. Одно поле ввода, скрытый input для формы. Выпадающий календарь, ручной ввод, ограничения диапазона, локализация, доступность и интеграция с модальными окнами и клонируемыми формами.
+[English](./readme-en.md)
+
+Лёгкий vanilla-JS календарь без зависимостей. Одно поле ввода, скрытый `<input>` для формы. Выпадающий календарь, ручной ввод, ограничения диапазона, локализация, доступность и интеграция с модальными окнами и клонируемыми формами. Возник из-за отсутствия подобного функцианала «из коробки» в других популярных календарях.
 
 ## Содержание
 
@@ -26,7 +28,9 @@
 
 ```html
 <link rel="stylesheet" href="./css/datepicker.css">
+
 <input type="text" class="ui-date" name="birthdate" placeholder="дд.мм.гггг">
+
 <script type="module">
   import DatePicker from './js/datepicker.js';
   new DatePicker(document.querySelector('input.ui-date'));
@@ -42,13 +46,15 @@
 - Исходный `<input>` получает класс `ui-date--initialized` и атрибут `data-ui-date` — повторная инициализация того же поля игнорируется.
 - Если в поле уже задано значение, оно парсится. Невалидное или вне диапазона — очищается.
 
-### Инициализация всех полей сразу
+### Инициализация всех календарей сразу
 
 ```html
 <input type="text" class="ui-date" id="a">
 <input type="text" class="ui-date" id="b">
+
 <script type="module">
   import DatePicker from './js/datepicker.js';
+
   DatePicker.initAll();
 </script>
 ```
@@ -99,7 +105,7 @@ new DatePicker(input, {
   },
   onDateChange(iso, date, hidden) {
     hidden.dispatchEvent(new Event('input', { bubbles: true }));
-  },
+  }
 });
 ```
 
@@ -147,7 +153,7 @@ de: Object.freeze({
     navNextLabel: 'Nächster Monat',
     prevChar: '‹',
     nextChar: '›',
-  }),
+  })
 }),
 ```
 
@@ -155,7 +161,7 @@ de: Object.freeze({
 
 ### Формат ввода/вывода
 
-Формат `DD.MM.YYYY` для видимого поля и `YYYY-MM-DD` для скрытого не зависят от `locale` — это контракт с формой и бэкендом. Если нужен другой формат отображения (`MM/DD/YYYY` для `en-US`) — это отдельная доработка через локализуемые шаблоны, сейчас не реализовано.
+Формат `DD.MM.YYYY` для видимого поля и всегда в SQL виде `YYYY-MM-DD` для скрытого, не зависят от `locale`. Если нужен другой формат отображения (`MM/DD/YYYY` для `en-US`) — есть в TODO.
 
 ## Публичное API
 
